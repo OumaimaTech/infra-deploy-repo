@@ -1,0 +1,13 @@
+services:
+  serveur:
+    image: oumaimatech/backend:latest
+    container_name: veloce-serveur
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5910:5910"
+      - "127.0.0.1:5911:5911"
+      - "127.0.0.1:5912:5912"
+    volumes:
+      - veloce-data:/data
+volumes:
+  veloce-data:
