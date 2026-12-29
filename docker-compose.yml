@@ -1,13 +1,24 @@
 services:
-  serveur:
+  backend:
     image: oumaimatech/backend:latest
-    container_name: veloce-serveur
+    container_name: backend
     restart: unless-stopped
     ports:
       - "127.0.0.1:5910:5910"
       - "127.0.0.1:5911:5911"
       - "127.0.0.1:5912:5912"
+      - "127.0.0.1:6080:6080"
     volumes:
       - veloce-data:/data
+
+  frontend:
+    image: oumaimatech/frontend:latest
+    container_name: frontend
+    restart: unless-stopped
+    # Réseau partagé avec le backend : son certificat TLS n'est valable que pour localhost
+    network_mode: "service:backend"
+    depends_on:
+      - backend
+
 volumes:
   veloce-data:

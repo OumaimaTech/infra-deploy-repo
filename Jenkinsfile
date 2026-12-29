@@ -12,7 +12,7 @@ pipeline {
                     sh '''
                         echo $DOCKER_PASS | docker login -u $DOCKER_USER --password-stdin
                         docker compose pull
-                        docker compose up -d
+                        docker compose up -d --remove-orphans
                         docker compose ps
                     '''
                 }
